@@ -8,7 +8,7 @@ export const Areas = () => {
       <div className="container-tight">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-overline text-primary">Coverage</span>
-          <h2 className="heading-display mt-3 text-4xl sm:text-5xl lg:text-6xl">
+          <h2 className="heading-display mt-3 text-3xl sm:text-4xl md:text-5xl lg:text-6xl">
             PROUDLY SERVING THESE AREAS
           </h2>
         </div>

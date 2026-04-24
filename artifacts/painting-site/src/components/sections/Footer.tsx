@@ -95,9 +95,14 @@ export const Footer = () => {
                   {site.phone}
                 </a>
               </li>
-              <li className="flex items-start gap-3 text-white/75">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                {site.email}
+              <li>
+                <a
+                  href={`mailto:${site.email}`}
+                  className="flex items-start gap-3 break-all text-white/75 transition-smooth hover:text-primary"
+                >
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                  {site.email}
+                </a>
               </li>
               <li className="flex items-start gap-3 text-white/75">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />

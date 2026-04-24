@@ -34,6 +34,12 @@ export const ChatBubble = () => {
     }
   }, [open]);
 
+  useEffect(() => {
+    if (!showTeaser || open) return;
+    const t = setTimeout(() => setShowTeaser(false), 6000);
+    return () => clearTimeout(t);
+  }, [showTeaser, open]);
+
   const sendMessage = async () => {
     const trimmed = input.trim();
     if (!trimmed || loading) return;
@@ -84,9 +90,9 @@ export const ChatBubble = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 flex items-end gap-3">
+    <div className="fixed bottom-4 right-4 z-40 flex items-end gap-2 sm:bottom-6 sm:right-6 sm:gap-3">
       {!open && showTeaser && (
-        <div className="relative max-w-[260px] rounded-2xl rounded-br-sm bg-card p-4 shadow-elegant animate-scale-in">
+        <div className="relative hidden max-w-[260px] rounded-2xl rounded-br-sm bg-card p-4 shadow-elegant animate-scale-in sm:block">
           <button
             onClick={() => setShowTeaser(false)}
             className="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#111] text-white shadow-card hover:bg-primary"

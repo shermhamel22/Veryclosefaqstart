@@ -15,7 +15,7 @@ export const Reviews = () => {
       <div className="container-tight">
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
           <span className="text-overline">Discover What Our Customers Have to Say</span>
-          <h2 className="heading-display mt-3 text-4xl text-secondary sm:text-5xl lg:text-6xl">
+          <h2 className="heading-display mt-3 text-3xl text-secondary sm:text-4xl md:text-5xl lg:text-6xl">
             REVIEWS
           </h2>
           <Link

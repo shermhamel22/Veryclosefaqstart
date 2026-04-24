@@ -21,7 +21,7 @@ export const Services = () => {
       <div className="container-tight">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-overline">What We Are Best At</span>
-          <h2 className="heading-display mt-3 text-4xl text-secondary sm:text-5xl lg:text-6xl">
+          <h2 className="heading-display mt-3 text-3xl text-secondary sm:text-4xl md:text-5xl lg:text-6xl">
             OUR SERVICES
           </h2>
         </div>

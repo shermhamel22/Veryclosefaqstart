@@ -28,10 +28,10 @@ const Contact = () => {
         <div className="container-tight grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
           <div>
             <span className="text-overline">Get in Touch</span>
-            <h2 className="heading-display mt-3 text-3xl text-secondary sm:text-4xl">
+            <h2 className="heading-display mt-3 text-2xl text-secondary sm:text-3xl md:text-4xl">
               We'd Love to Hear From You
             </h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
               Whether you have a question about our services, want to schedule an estimate, or just want
               to talk through a project — we're here and happy to help.
             </p>
@@ -53,9 +53,12 @@ const Contact = () => {
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#111] text-white">
                   <Mail className="h-5 w-5" />
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <p className="font-display font-black text-secondary">Email</p>
-                  <a href={`mailto:${site.email}`} className="text-lg font-medium text-primary hover:underline">
+                  <a
+                    href={`mailto:${site.email}`}
+                    className="block break-all text-base font-medium text-primary hover:underline sm:text-lg"
+                  >
                     {site.email}
                   </a>
                   <p className="text-sm text-muted-foreground">We respond within a few hours</p>

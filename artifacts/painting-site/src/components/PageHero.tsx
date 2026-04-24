@@ -39,7 +39,7 @@ export const PageHero = ({
   const bg = bgMap[variant] ?? painterBg;
 
   return (
-    <section className="relative isolate overflow-hidden pt-28 pb-16 lg:pt-36 lg:pb-24">
+    <section className="relative isolate overflow-hidden pt-32 pb-14 sm:pt-36 sm:pb-16 lg:pt-40 lg:pb-24">
       {/* Background photo */}
       <div className="absolute inset-0 -z-20">
         <img
@@ -88,11 +88,11 @@ export const PageHero = ({
           </nav>
         )}
         {eyebrow && <span className="text-overline text-primary-glow">{eyebrow}</span>}
-        <h1 className="heading-display mt-3 max-w-4xl text-4xl text-white sm:text-5xl lg:text-7xl">
+        <h1 className="heading-display mt-3 max-w-4xl text-3xl text-white sm:text-4xl md:text-5xl lg:text-7xl">
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">{subtitle}</p>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">{subtitle}</p>
         )}
         {children && <div className="mt-8">{children}</div>}
       </div>

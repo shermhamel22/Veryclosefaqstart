@@ -17,7 +17,7 @@ export const Hero = () => {
       <div className="container-tight grid gap-10 py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:py-24">
         <div className="flex flex-col justify-center text-white animate-fade-in-up">
           <span className="text-overline mb-4 text-yellow-400">{site.tagline}</span>
-          <h1 className="heading-display text-5xl text-white sm:text-6xl lg:text-7xl xl:text-8xl">
+          <h1 className="heading-display text-4xl text-white sm:text-6xl lg:text-7xl xl:text-8xl">
             <span className="block">ELITE</span>
             <span className="block text-primary">PAINTING</span>
             <span className="block">SOLUTIONS</span>
@@ -26,7 +26,7 @@ export const Hero = () => {
             {site.description}
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href="#quote"
               className="inline-flex items-center justify-center rounded-md bg-primary px-7 py-3.5 font-display font-black tracking-wide text-primary-foreground shadow-glow transition-smooth hover:scale-105"
@@ -41,9 +41,9 @@ export const Hero = () => {
             </a>
           </div>
 
-          <div className="mt-10 flex flex-wrap gap-4">
+          <div className="mt-10 flex flex-wrap gap-2 sm:gap-4">
             {["Licensed & Insured", "Free Estimates", "5-Star Rated"].map((b) => (
-              <div key={b} className="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold text-white backdrop-blur-sm">
+              <div key={b} className="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm sm:px-4 sm:text-sm">
                 <span className="text-yellow-400">✓</span> {b}
               </div>
             ))}

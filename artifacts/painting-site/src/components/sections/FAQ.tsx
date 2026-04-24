@@ -46,7 +46,7 @@ export const FAQ = () => {
   return (
     <section id="faq" className="bg-background py-20 lg:py-28">
       <div className="container-tight">
-        <h2 className="heading-display text-center text-4xl text-secondary sm:text-5xl lg:text-6xl mb-12">
+        <h2 className="heading-display text-center text-3xl text-secondary sm:text-4xl md:text-5xl lg:text-6xl mb-12">
           FREQUENTLY ASKED QUESTIONS
         </h2>
 
