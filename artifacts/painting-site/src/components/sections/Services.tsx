@@ -1,20 +1,19 @@
 import { ArrowRight } from "lucide-react";
 import { services } from "@/data/site";
 import { Link } from "react-router-dom";
+import interiorImg from "@assets/stock_images/interior_painting.jpg";
+import exteriorImg from "@assets/stock_images/exterior_painting.jpg";
+import cabinetImg from "@assets/stock_images/cabinet_refinishing.jpg";
+import commercialImg from "@assets/stock_images/commercial_painting.jpg";
+import pressureImg from "@assets/stock_images/pressure_washing.jpg";
 
-const PhotoPlaceholder = () => (
-  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-muted">
-    <div
-      className="absolute inset-0"
-      style={{
-        backgroundImage: "linear-gradient(135deg, hsl(220 30% 14%) 0%, hsl(220 40% 22%) 50%, hsl(220 30% 14%) 100%)",
-      }}
-    />
-    <div className="absolute inset-0 flex items-center justify-center">
-      <span className="font-display text-xs uppercase tracking-[0.25em] text-white/30">Photo</span>
-    </div>
-  </div>
-);
+const serviceImages: Record<string, string> = {
+  "interior-painting": interiorImg,
+  "exterior-painting": exteriorImg,
+  "cabinet-refinishing": cabinetImg,
+  "commercial-painting": commercialImg,
+  "pressure-washing": pressureImg,
+};
 
 export const Services = () => {
   return (
@@ -30,7 +29,15 @@ export const Services = () => {
         <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
             <div key={s.title} className="group flex flex-col">
-              <PhotoPlaceholder />
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-muted">
+                <img
+                  src={serviceImages[s.slug]}
+                  alt={s.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+              </div>
               <div className="pt-5">
                 <h3 className="heading-display text-xl uppercase tracking-wide text-secondary">
                   {s.title}

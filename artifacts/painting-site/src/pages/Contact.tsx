@@ -77,8 +77,8 @@ const Contact = () => {
                 </div>
                 <div>
                   <p className="font-display font-black text-secondary">Hours</p>
-                  <p className="text-lg font-medium text-foreground">Mon–Sat: 7am – 7pm</p>
-                  <p className="text-sm text-muted-foreground">Sunday appointments available by request</p>
+                  <p className="text-lg font-medium text-foreground">Mon – Sat: 8 AM – 5 PM</p>
+                  <p className="text-sm text-muted-foreground">Closed Sundays</p>
                 </div>
               </li>
             </ul>

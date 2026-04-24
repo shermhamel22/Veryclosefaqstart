@@ -1,9 +1,9 @@
 export const site = {
   name: "Elite Painting Solutions",
   shortName: "Elite Painting",
-  phone: "(555) 248-7390",
-  phoneHref: "tel:+15552487390",
-  email: "hello@elitepaintingsolutions.com",
+  phone: "(772) 539-2115",
+  phoneHref: "tel:+17725392115",
+  email: "eps.paintingsolutions@gmail.com",
   tagline: "Top-Rated Local Painters",
   description:
     "Elite Painting Solutions delivers exceptional residential and commercial painting — focused on flawless finishes, lasting durability, and a customer experience that stands out. From a single accent wall to a full exterior repaint, we treat every project like it's our own home.",

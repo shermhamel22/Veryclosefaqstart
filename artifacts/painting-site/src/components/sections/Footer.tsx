@@ -13,9 +13,8 @@ const quickLinks = [
 ];
 
 const hours = [
-  { day: "Mon – Fri", time: "7:00 AM – 6:00 PM" },
-  { day: "Saturday", time: "8:00 AM – 4:00 PM" },
-  { day: "Sunday", time: "By Appointment Only" },
+  { day: "Mon – Sat", time: "8:00 AM – 5:00 PM" },
+  { day: "Sunday", time: "Closed" },
 ];
 
 export const Footer = () => {

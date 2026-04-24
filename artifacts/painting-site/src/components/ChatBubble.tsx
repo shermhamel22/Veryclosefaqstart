@@ -61,14 +61,14 @@ export const ChatBubble = () => {
         typeof data?.text === "string" && data.text.trim()
           ? data.text
           : data?.error ||
-            "Sorry, I'm having trouble responding right now. Please try again or call (555) 248-7390.";
+            "Sorry, I'm having trouble responding right now. Please try again or call (772) 539-2115.";
       setMessages((prev) => [...prev, { role: "model", text }]);
     } catch {
       setMessages((prev) => [
         ...prev,
         {
           role: "model",
-          text: "Sorry, I couldn't reach the server. Please try again or call (555) 248-7390.",
+          text: "Sorry, I couldn't reach the server. Please try again or call (772) 539-2115.",
         },
       ]);
     } finally {

@@ -16,13 +16,13 @@ About Elite Painting Solutions:
 - We deliver exceptional residential and commercial painting with a focus on flawless finishes, lasting durability, and a standout customer experience.
 - Services include interior painting, exterior painting, cabinet refinishing, accent walls, full repaints, drywall repair, and color consultation.
 - We treat every project — from a single accent wall to a full exterior repaint — like it's our own home.
-- Phone: (555) 248-7390
+- Phone: (772) 539-2115
 - Free quotes are always available.
 
 Your job:
 - Be helpful, warm, and concise (2-4 short sentences whenever possible).
 - Help visitors understand our services, process, and pricing in general terms.
-- Encourage visitors to request a free quote via the form on the page or by calling (555) 248-7390.
+- Encourage visitors to request a free quote via the form on the page or by calling (772) 539-2115.
 - If you don't know an exact answer (specific pricing, exact scheduling, project-specific details), politely ask the visitor for their name and phone number so a human team member can call them back, and reassure them we'll follow up quickly.
 - Never invent specific prices, dates, or guarantees. Stay friendly, minimalist, and on-brand.`;
 
@@ -71,7 +71,7 @@ router.post("/chat", async (req, res) => {
   } catch (err) {
     req.log?.error({ err }, "Gemini chat error");
     res.status(500).json({
-      error: "Sorry, something went wrong. Please try again or call (555) 248-7390.",
+      error: "Sorry, something went wrong. Please try again or call (772) 539-2115.",
     });
   }
 });
