@@ -18,6 +18,7 @@
     "drizzle-orm": "catalog:",
     "express": "^5",
     "pino": "^9",
+    "resend": "^4.0.1",
     "pino-http": "^10"
   },
   "devDependencies": {
