@@ -51,12 +51,12 @@ router.post("/quote", async (req, res) => {
 
     const text = [
       "New quote request from the Elite Painting Solutions website",
+      `(Source: ${cleanSource})`,
       "",
-      `Name:    ${cleanName}`,
-      `Phone:   ${cleanPhone}`,
-      `Source:  ${cleanSource}`,
+      `Full Name: ${cleanName}`,
+      `Phone: ${cleanPhone}`,
       "",
-      "Project details:",
+      `Tell us about your project:`,
       cleanMessage,
       "",
       "— Sent automatically by your website",
@@ -66,30 +66,24 @@ router.post("/quote", async (req, res) => {
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 560px; margin: 0 auto; padding: 24px; color: #111;">
         <div style="background: #C92F2F; color: #fff; padding: 20px 24px; border-radius: 12px 12px 0 0;">
           <h1 style="margin: 0; font-size: 22px; font-weight: 800; letter-spacing: 0.5px;">NEW QUOTE REQUEST</h1>
-          <p style="margin: 6px 0 0; opacity: 0.9; font-size: 13px;">Elite Painting Solutions</p>
+          <p style="margin: 6px 0 0; opacity: 0.9; font-size: 13px;">Elite Painting Solutions — ${escapeHtml(cleanSource)}</p>
         </div>
         <div style="background: #fff; border: 1px solid #e5e5e5; border-top: 0; border-radius: 0 0 12px 12px; padding: 24px;">
-          <table style="width: 100%; border-collapse: collapse; font-size: 15px;">
-            <tr>
-              <td style="padding: 8px 0; color: #666; width: 90px; font-weight: 600;">Name</td>
-              <td style="padding: 8px 0; color: #111;">${escapeHtml(cleanName)}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 0; color: #666; font-weight: 600;">Phone</td>
-              <td style="padding: 8px 0;">
-                <a href="tel:${escapeHtml(cleanPhone.replace(/[^\d+]/g, ""))}" style="color: #C92F2F; text-decoration: none; font-weight: 600;">
-                  ${escapeHtml(cleanPhone)}
-                </a>
-              </td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 0; color: #666; font-weight: 600;">Source</td>
-              <td style="padding: 8px 0; color: #111;">${escapeHtml(cleanSource)}</td>
-            </tr>
-          </table>
-          <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee;">
-            <p style="margin: 0 0 8px; color: #666; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Project Details</p>
-            <p style="margin: 0; white-space: pre-wrap; line-height: 1.6; color: #111;">${escapeHtml(cleanMessage)}</p>
+          <div style="margin-bottom: 18px;">
+            <p style="margin: 0 0 4px; color: #666; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;">Full Name</p>
+            <p style="margin: 0; font-size: 16px; color: #111; font-weight: 600;">${escapeHtml(cleanName)}</p>
+          </div>
+          <div style="margin-bottom: 18px;">
+            <p style="margin: 0 0 4px; color: #666; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;">Phone</p>
+            <p style="margin: 0; font-size: 16px;">
+              <a href="tel:${escapeHtml(cleanPhone.replace(/[^\d+]/g, ""))}" style="color: #C92F2F; text-decoration: none; font-weight: 600;">
+                ${escapeHtml(cleanPhone)}
+              </a>
+            </p>
+          </div>
+          <div style="margin-top: 18px; padding-top: 18px; border-top: 1px solid #eee;">
+            <p style="margin: 0 0 6px; color: #666; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;">Tell us about your project</p>
+            <p style="margin: 0; white-space: pre-wrap; line-height: 1.6; color: #111; font-size: 15px;">${escapeHtml(cleanMessage)}</p>
           </div>
         </div>
         <p style="margin: 16px 0 0; color: #999; font-size: 12px; text-align: center;">Sent automatically from your website contact form</p>
