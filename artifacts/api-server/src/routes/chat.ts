@@ -39,20 +39,29 @@ router.post("/chat", async (req, res) => {
       systemInstruction: SYSTEM_INSTRUCTION,
     });
 
-    const safeHistory = Array.isArray(history)
-      ? history
-          .filter(
-            (m: unknown): m is { role: "user" | "model"; text: string } =>
-              !!m &&
-              typeof m === "object" &&
-              "role" in m &&
-              "text" in m &&
-              ((m as { role: string }).role === "user" ||
-                (m as { role: string }).role === "model") &&
-              typeof (m as { text: unknown }).text === "string",
-          )
-          .map((m) => ({ role: m.role, parts: [{ text: m.text }] }))
+    const cleanedHistory = Array.isArray(history)
+      ? history.filter(
+          (m: unknown): m is { role: "user" | "model"; text: string } =>
+            !!m &&
+            typeof m === "object" &&
+            "role" in m &&
+            "text" in m &&
+            ((m as { role: string }).role === "user" ||
+              (m as { role: string }).role === "model") &&
+            typeof (m as { text: unknown }).text === "string" &&
+            (m as { text: string }).text.trim().length > 0,
+        )
       : [];
+
+    // Gemini requires chat history to start with a 'user' message.
+    // Drop any leading 'model' messages (e.g. our initial greeting bubble).
+    const firstUserIdx = cleanedHistory.findIndex((m) => m.role === "user");
+    const safeHistory =
+      firstUserIdx === -1
+        ? []
+        : cleanedHistory
+            .slice(firstUserIdx)
+            .map((m) => ({ role: m.role, parts: [{ text: m.text }] }));
 
     const chat = model.startChat({ history: safeHistory });
     const result = await chat.sendMessage(prompt);
